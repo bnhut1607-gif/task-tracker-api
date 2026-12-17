@@ -1,12 +1,12 @@
-import { z } from 'zod';
+import { z } from 'zod'
 
 export const registerSchema = z.object({
   email: z.string().email().toLowerCase(),
-  password: z.string().min(6, 'Password phải có ít nhất 6 kí tự'),
-  name: z.string().min(1, 'Bắt buộc phải có Name'),
+  password: z.string().min(6, 'Password must be at least 6 characters'),
+  name: z.string().min(1, 'Name is required')
 });
 
 export const loginSchema = z.object({
   email: z.string().email().toLowerCase(),
-  password: z.string().min(1, 'Bắt buộc phải có Password'),
+  password: z.string().min(1, 'Password is required')
 });

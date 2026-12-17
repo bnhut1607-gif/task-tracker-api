@@ -14,7 +14,7 @@ export const createTaskSchema = z.object({
 export const updateTaskSchema = createTaskSchema
   .partial()
   .refine((data) => Object.keys(data).length > 0, {
-    message: 'Bắt buộc phải có một trường',
+   message: 'At least one field is required'
   });
 
 export const listTaskQuerySchema = z.object({

@@ -1,7 +1,7 @@
 import { Op } from 'sequelize';
 import { Task } from '../models/index.js';
 
-const notFound = (res) => res.status(404).json({ message: 'Không tìm thấy Task' });
+const notFound = (res) => res.status(404).json({ message: 'Task not found' });
 
 export const createTask = async (req, res) => {
   const task = await Task.create({ ...req.body, userId: req.user.id });
@@ -49,5 +49,5 @@ export const deleteTask = async (req, res) => {
   if (!task) return notFound(res);
 
   await task.destroy();
-  res.json({ message: 'Task đã được xoá' });
+  res.json({ message: 'Task has been deleted' });
 };

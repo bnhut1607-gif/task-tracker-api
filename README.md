@@ -89,9 +89,12 @@ Yêu cầu: Node.js 20 trở lên và một PostgreSQL đang chạy.
 |---|---|
 | PORT | Cổng chạy server |
 | DATABASE_URL | Chuỗi kết nối PostgreSQL |
-| JWT_SECRET | Khóa ký JWT (dùng chuỗi dài, ngẫu nhiên) |
+| JWT_SECRET | Khóa ký JWT. Giá trị `change-me` chỉ để chạy thử, hãy đổi thành chuỗi ngẫu nhiên dài khi triển khai thật |
 | JWT_EXPIRES_IN | Thời hạn token, ví dụ 1d |
 
+Tạo khóa ngẫu nhiên:
+
+    node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ## 4. API
 
 | Method | Endpoint | Mô tả | Auth |

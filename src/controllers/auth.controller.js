@@ -7,7 +7,7 @@ export const register = async (req, res) => {
 
   const exists = await User.findOne({ where: { email } });
   if (exists) {
-    return res.status(400).json({ message: 'Email đã được sử dụng' });
+    return res.status(400).json({ message: 'Email is already in use' });
   }
 
   const hashed = await bcrypt.hash(password, 10);
@@ -22,7 +22,7 @@ export const login = async (req, res) => {
   const user = await User.findOne({ where: { email } });
   const ok = user && (await bcrypt.compare(password, user.password));
   if (!ok) {
-    return res.status(401).json({ message: 'Email hoặc mật khẩu không hợp lệ' });
+    return res.status(401).json({ message: 'Invalid email or password' });
   }
 
   const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, {

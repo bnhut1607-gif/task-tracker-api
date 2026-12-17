@@ -8,10 +8,10 @@ try {
   await sequelize.authenticate();
   await sequelize.sync();
   app.listen(port, () => {
-    console.log(`Server được chạy ở http://localhost:${port}`);
+    console.log(`The server is running on http://localhost:${port}`);
   });
   
 } catch (err) {
-  console.error('Không thể kết nối đến server', err);
+  console.error('Unable to connect to the server', err);
   process.exit(1);
 }
