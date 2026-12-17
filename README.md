@@ -127,3 +127,21 @@ Ví dụ phản hồi danh sách:
 ## 5. Kiểm thử
 
 Import `postman/task-tracker.postman_collection.json` vào Postman. Chạy Login trước, token sẽ được lưu tự động vào biến collection.
+
+## 6. Chạy test
+
+Unit test dùng bộ chạy test có sẵn của Node.js (`node:test`), không cần cài thêm thư viện và không cần database:
+
+    npm test
+
+Các test kiểm tra schema validate (đăng ký, đăng nhập, task, query lọc/phân trang) và các middleware (`auth`, `validate`, `validateId`).
+
+Kiểm thử API đầy đủ (gồm cả phân quyền giữa hai user) chạy bằng Postman Collection: import `postman/task-tracker.postman_collection.json`, chọn Run collection. Mỗi request đều có assertion kiểm tra mã trạng thái.
+
+## 7. Giới hạn và hướng cải thiện
+
+- Bảng được tạo bằng `sequelize.sync()`. Khi triển khai thật nên dùng migration.
+- Chưa có integration test chạy cùng database.
+- Chưa có Swagger, tài liệu API nằm trong README và Postman Collection.
+- Phần Docker (`Dockerfile`, `docker-compose.yml`) viết theo cấu hình chuẩn nhưng chưa được kiểm thử trên máy tác giả.
+- Cần đổi `JWT_SECRET` khi triển khai thật.
