@@ -17,6 +17,9 @@ app.use((req, res) => {
 });
 
 app.use((err, req, res, next) => {
+  if (err.name === 'SequelizeForeignKeyConstraintError') {
+    return res.status(401).json({ message: 'User no longer exists' });
+  }
   const status = err.status >= 400 && err.status < 500 ? err.status : 500;
   if (status === 500) console.error(err);
   res.status(status).json({
