@@ -6,7 +6,7 @@ import { validate } from '../src/middlewares/validate.js';
 import { validateId } from '../src/middlewares/validateId.js';
 import { registerSchema } from '../src/validators/auth.validator.js';
 
-// Tạo req/res giả để kiểm tra middleware mà không cần chạy server
+// Fake req/res objects so middleware can be tested without running a server
 const mockRes = () => {
   const res = { statusCode: 200, body: null };
   res.status = (code) => { res.statusCode = code; return res; };
@@ -19,31 +19,31 @@ before(() => {
 });
 
 describe('auth middleware', () => {
-  test('401 khi không có header Authorization', () => {
+  test('returns 401 when the Authorization header is missing', () => {
     const res = mockRes();
     let called = false;
     auth({ headers: {} }, res, () => { called = true; });
     assert.equal(res.statusCode, 401);
     assert.equal(called, false);
   });
-  test('401 khi token sai', () => {
+  test('returns 401 for an invalid token', () => {
     const res = mockRes();
     auth({ headers: { authorization: 'Bearer abc' } }, res, () => {});
     assert.equal(res.statusCode, 401);
   });
-  test('401 khi không dùng tiền tố Bearer', () => {
+  test('returns 401 when the Bearer prefix is missing', () => {
     const token = jwt.sign({ id: 'u1' }, 'test-secret');
     const res = mockRes();
     auth({ headers: { authorization: `Token ${token}` } }, res, () => {});
     assert.equal(res.statusCode, 401);
   });
-  test('401 khi token ký bằng khóa khác', () => {
+  test('returns 401 for a token signed with a different secret', () => {
     const token = jwt.sign({ id: 'u1' }, 'khoa-khac');
     const res = mockRes();
     auth({ headers: { authorization: `Bearer ${token}` } }, res, () => {});
     assert.equal(res.statusCode, 401);
   });
-  test('gán req.user và gọi next() khi token hợp lệ', () => {
+  test('sets req.user and calls next() for a valid token', () => {
     const token = jwt.sign({ id: 'user-123' }, 'test-secret');
     const req = { headers: { authorization: `Bearer ${token}` } };
     let called = false;
@@ -54,7 +54,7 @@ describe('auth middleware', () => {
 });
 
 describe('validate middleware', () => {
-  test('400 kèm danh sách lỗi khi dữ liệu sai', () => {
+  test('returns 400 with an error list for invalid data', () => {
     const res = mockRes();
     let called = false;
     validate(registerSchema)({ body: { email: 'x', password: '1' } }, res, () => { called = true; });
@@ -63,7 +63,7 @@ describe('validate middleware', () => {
     assert.ok(res.body.errors.length > 0);
     assert.equal(called, false);
   });
-  test('gọi next() và ghi dữ liệu đã làm sạch vào req.body', () => {
+  test('calls next() and writes the cleaned data to req.body', () => {
     const req = { body: { email: 'A@Test.com', password: '123456', name: 'An' } };
     let called = false;
     validate(registerSchema)(req, mockRes(), () => { called = true; });
@@ -73,12 +73,12 @@ describe('validate middleware', () => {
 });
 
 describe('validateId middleware', () => {
-  test('400 khi id không phải UUID', () => {
+  test('returns 400 when the id is not a UUID', () => {
     const res = mockRes();
     validateId({ params: { id: 'abc' } }, res, () => {});
     assert.equal(res.statusCode, 400);
   });
-  test('gọi next() khi id là UUID hợp lệ', () => {
+  test('calls next() when the id is a valid UUID', () => {
     let called = false;
     validateId({ params: { id: '69361c87-f55e-43f2-879b-391541590a7c' } }, mockRes(), () => { called = true; });
     assert.equal(called, true);
